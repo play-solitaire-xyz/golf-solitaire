@@ -37,3 +37,9 @@ export function turnStock(game: Deal): Deal | null {
 export function isWon(game: Deal): boolean {
   return game.columns.every((cards) => cards.length === 0);
 }
+
+// Lost when nothing is left to do: the stock is empty, no column top connects
+// to the card in play, and cards are still on the table.
+export function isLost(game: Deal): boolean {
+  return !isWon(game) && game.stock.length === 0 && !game.columns.some((_, column) => canPlay(game, column));
+}
